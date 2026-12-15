@@ -1,0 +1,43 @@
+
+<nav class="navbar">
+
+  <a class="logo" routerLink="/" aria-label="ReLoop Tunisia - Accueil">
+    <span class="logo-icon">♻</span>
+    <span>ReLoop <strong>Tunisia</strong></span>
+  </a>
+
+  <div class="nav-links">
+
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+      Accueil
+    </a>
+
+    <a routerLink="/listings" routerLinkActive="active">
+      Explorer
+    </a>
+
+    <a
+      href="#how-it-works"
+      (click)="goToSection('how-it-works', $event)">
+      Comment ça marche
+    </a>
+
+    <a
+      href="#about"
+      (click)="goToSection('about', $event)">
+      À propos
+    </a>
+
+  </div>
+
+  <div class="nav-actions">
+    <a routerLink="/listing/new" class="add-btn">
+      <span class="plus">+</span>
+      Ajouter un produit
+    </a>
+  </div>
+
+</nav>

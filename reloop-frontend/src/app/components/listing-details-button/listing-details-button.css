@@ -1,0 +1,28 @@
+
+.details-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 43px;
+  margin-top: 17px;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 9px;
+  background: #287b45;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.details-button:hover {
+  background: #1e6237;
+  transform: translateY(-2px);
+}
+
+.details-button span {
+  font-size: 17px;
+}

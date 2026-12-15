@@ -1,21 +1,36 @@
+
 # ReLoop Tunisia ♻️
 
-## 1. Project Overview
+## 1. Présentation du projet
 
-**ReLoop Tunisia** is a Spring Boot application that promotes the circular economy in Tunisia by encouraging people to reuse, sell, donate, and repair second-hand products.
+**ReLoop Tunisia** est une plateforme web qui encourage l'économie circulaire en Tunisie.
 
-The platform allows users to:
-- Publish second-hand items for sale or donation.
-- Browse available listings by category and city.
-- Reserve available items.
-- Find repair workshops.
-- Submit repair requests.
-- Rate and review workshops.
+Elle permet aux utilisateurs de donner une seconde vie aux produits grâce à la vente, au don, à l'échange et à la réparation.
 
-The main goal is to reduce waste, extend product lifetimes, and encourage sustainable consumption.
+### Fonctionnalités principales
+- Publier des produits à vendre ou à donner.
+- Consulter et rechercher les produits.
+- Filtrer les produits par catégorie et par ville.
+- Modifier les annonces.
+- Ajouter des images aux produits.
+- Consulter les détails d'un produit.
+- Réserver des produits.
+- Découvrir des ateliers de réparation.
+- Envoyer des demandes de réparation.
+- Évaluer les ateliers.
 
-## 2. Technologies Used
+## 2. Technologies utilisées
 
+### Frontend
+- Angular 22
+- TypeScript
+- HTML5 et CSS3
+- RxJS
+- Angular Router
+- Reactive Forms
+- HttpClient
+
+### Backend
 - Java 27
 - Spring Boot 4.1.2
 - Spring Data JPA
@@ -23,38 +38,98 @@ The main goal is to reduce waste, extend product lifetimes, and encourage sustai
 - MySQL 8
 - Gradle
 - Jakarta Validation
-- BCrypt password hashing
-- Postman
+- BCrypt
+
+### Outils
 - IntelliJ IDEA
+- MySQL Workbench
+- Postman
+- Git et GitHub
 
-## 3. Database Entities
+## 3. Architecture du frontend Angular
 
-The project contains seven main entities:
+Le frontend est organisé en plusieurs parties :
 
-| Entity | Description |
+```text
+src/app/
+├── components/
+│   ├── home/
+│   ├── navbar/
+│   ├── listings/
+│   ├── listing-form/
+│   ├── listing-details/
+│   └── listing-details-button/
+├── model/
+├── service/
+├── pipes/
+├── app.routes.ts
+├── app.config.ts
+└── app.ts
+```
+
+- **components/** : contient les composants de l'interface.
+- **model/** : contient les interfaces TypeScript.
+- **service/** : communique avec les API Spring Boot.
+- **pipes/** : contient les pipes personnalisés.
+- **app.routes.ts** : définit la navigation entre les pages.
+
+## 4. Navigation Angular
+
+Les routes principales sont :
+
+| Route | Fonction |
 |---|---|
-| User | Stores user information |
-| Category | Groups listings into categories |
-| Listing | Represents an item available for sale or donation |
-| Reservation | Stores item reservations |
-| Workshop | Stores repair workshop information |
-| RepairRequest | Represents a user's repair request |
-| Review | Stores workshop ratings and comments |
+| `/` | Page d'accueil |
+| `/listings` | Catalogue des produits |
+| `/listing/new` | Ajouter un produit |
+| `/listing/edit/:id` | Modifier un produit |
+| `/listing/:id` | Consulter les détails |
 
-## 4. Entity Relationships
+La navigation utilise Angular Router.
 
-- One User can create many Listings.
-- One Category can contain many Listings.
-- One User can make many Reservations.
-- One Listing can have many Reservations.
-- One User can submit many RepairRequests.
-- One Workshop can receive many RepairRequests.
-- One User can write many Reviews.
-- One Workshop can receive many Reviews.
+## 5. Concepts Angular utilisés
 
-## 5. REST API Endpoints
+### Data Binding
+- Interpolation : `{{ listing.title }}`
+- Property Binding : `[src]="getImageUrl(listing.imageUrl)"`
+- Event Binding : `(click)="onSubmit()"`
+- Two-way Binding : `[(ngModel)]`
 
-| Entity | Endpoint |
+### Directives
+- `*ngIf` : affichage conditionnel.
+- `*ngFor` : affichage d'une liste.
+- `ngClass` : application dynamique de classes CSS.
+
+### Communication entre composants
+Le composant enfant `ListingDetailsButton` utilise :
+- `@Input()` pour recevoir l'identifiant du produit.
+- `@Output()` et `EventEmitter` pour transmettre l'événement au composant parent.
+
+### Pipes
+- `DatePipe` : formater les dates.
+- `ListingTypePipe` : transformer les types d'annonces en libellés français.
+
+### Cycle de vie
+`ngOnInit()` est utilisé pour charger les données lors de l'initialisation des composants.
+
+### Formulaires
+Les formulaires réactifs utilisent :
+- `FormGroup`
+- `FormBuilder`
+- `Validators`
+- Des messages d'erreur pour les champs invalides.
+
+## 6. Communication Frontend / Backend
+
+Le frontend utilise Angular HttpClient pour communiquer avec les API REST Spring Boot.
+
+Adresse du backend :
+
+`http://localhost:8081`
+
+Principaux endpoints :
+
+| Ressource | Endpoint |
 |---|---|
 | Users | `/api/users` |
 | Categories | `/api/categories` |
@@ -63,107 +138,82 @@ The project contains seven main entities:
 | Workshops | `/api/workshops` |
 | Repair Requests | `/api/repair-requests` |
 | Reviews | `/api/reviews` |
+| Images | `/api/images` |
 
-Each entity supports CRUD operations:
-- POST: Create
-- GET: Read
-- PUT: Update
-- DELETE: Delete
+Les opérations HTTP utilisées sont :
+- GET : récupérer les données.
+- POST : créer une ressource.
+- PUT : modifier une ressource.
+- DELETE : supprimer une ressource.
 
-## 6. Custom Queries
+Le service `ListingService` centralise les appels HTTP liés aux annonces.
 
-The project includes three custom database queries:
+## 7. Base de données
 
-**1. Search available listings by category and city**
-
-`GET /api/listings/search?categoryName=Electronics&city=Tunis`
-
-Finds available items matching a category and city.
-
-**2. Find workshops ordered by average rating**
-
-`GET /api/workshops/top-rated`
-
-Returns workshops ordered by their average review rating.
-
-**3. Find reservations by user**
-
-`GET /api/reservations/user/{userId}`
-
-Returns all reservations belonging to a specific user.
-
-## 7. Validation and Error Handling
-
-The application uses Jakarta Validation to validate incoming data, including:
-- Required fields.
-- Valid email addresses.
-- Minimum password length.
-- Non-negative listing prices.
-- Ratings between 1 and 5.
-
-A global exception handler provides structured error responses for validation errors, missing resources, invalid JSON, and database conflicts.
-
-Passwords for newly created or updated users are hashed using BCrypt.
-
-## 8. How to Run the Project
-
-### Requirements
-- Java 27
-- MySQL 8
-- IntelliJ IDEA
-
-### Database Setup
-
-Create a MySQL database named:
+La base de données MySQL utilisée est :
 
 `reloop_tunisia`
 
-Configure the database password using a Windows environment variable named `DB_PASSWORD`.
+Les principales entités sont :
 
-The application uses the following database configuration:
-- Database: `reloop_tunisia`
-- Username: `root`
-- Port: `3306`
+| Entité | Description |
+|---|---|
+| User | Informations des utilisateurs |
+| Category | Catégories des produits |
+| Listing | Annonces des produits |
+| Reservation | Réservations |
+| Workshop | Ateliers de réparation |
+| RepairRequest | Demandes de réparation |
+| Review | Avis et évaluations |
 
-### Run the Application
+## 8. Validation et gestion des erreurs
 
-1. Open the project in IntelliJ IDEA.
-2. Make sure MySQL is running.
-3. Run the Gradle task `bootRun`.
-4. The application starts at:
+Le frontend vérifie les données avant leur envoi au backend.
+
+Les validations comprennent :
+- Champs obligatoires.
+- Longueur minimale et maximale.
+- Prix non négatif.
+- Sélection obligatoire d'une catégorie.
+- Vérification des fichiers image.
+
+Le backend utilise Jakarta Validation et un gestionnaire global des exceptions.
+
+Le frontend affiche des messages lorsqu'une opération échoue.
+
+## 9. Installation et lancement
+
+### Prérequis
+- Node.js compatible avec Angular CLI 22.
+- Angular CLI.
+- Java 27.
+- MySQL 8.
+- IntelliJ IDEA.
+
+### Lancement du backend
+1. Démarrer MySQL.
+2. Ouvrir le projet Spring Boot.
+3. Vérifier la configuration de la base de données.
+4. Lancer l'application Spring Boot.
+
+Backend :
 
 `http://localhost:8081`
 
-## 9. API Testing
+### Lancement du frontend
+Dans le dossier `reloop-frontend`, exécuter :
 
-The REST API was tested using Postman.
-
-Tests include:
-- Creating, retrieving, updating, and deleting records.
-- Testing custom queries.
-- Testing validation errors.
-- Testing missing resources.
-- Testing password hashing.
-
-## 10. Project Structure
-
-```text
-src/
- └── main/
-     ├── java/com/reloop/tunisia/
-     │   ├── config/
-     │   ├── controller/
-     │   ├── exception/
-     │   ├── model/
-     │   ├── repository/
-     │   ├── service/
-     │   └── ReLoopTunisiaApplication.java
-     └── resources/
-         └── application.properties
+```bash
+npm install
+npm start
 ```
 
-## 11. Project Objective
+Frontend :
 
-ReLoop Tunisia aims to support sustainable development by making reuse, donation, and repair more accessible to people in Tunisia.
+`http://localhost:4200`
 
-**ReLoop Tunisia — Give products a second life! ♻️**
+## 10. Objectif du projet
+
+ReLoop Tunisia vise à réduire le gaspillage et à promouvoir une consommation plus responsable en facilitant la réutilisation, le don, l'échange et la réparation des produits.
+
+**ReLoop Tunisia — Donnons une seconde vie aux produits ! ♻️**

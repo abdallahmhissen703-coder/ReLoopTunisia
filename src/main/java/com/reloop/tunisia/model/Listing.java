@@ -37,6 +37,9 @@ public class Listing {
 
     private LocalDateTime createdAt = LocalDateTime.now();
 
+    // Product image URL
+    private String imageUrl;
+
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
     @NotNull(message = "A listing must have an owner")
@@ -112,6 +115,14 @@ public class Listing {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 
     public User getUser() {

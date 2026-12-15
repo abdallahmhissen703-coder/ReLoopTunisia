@@ -1,0 +1,305 @@
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">♻ RELOOP TUNISIA · CONSOMMER AUTREMENT</span>
+
+    <h1>
+      Chaque objet mérite
+      <span>une seconde vie.</span>
+    </h1>
+
+    <p>
+      Achetez, vendez, échangez et réparez. Découvrez une nouvelle façon
+      de consommer, plus responsable et plus durable.
+    </p>
+
+    <div class="hero-actions">
+      <a routerLink="/listings" class="primary-button">
+        Explorer les produits <span>→</span>
+      </a>
+
+      <a href="#how-it-works" class="secondary-button">
+        Comment ça marche ?
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <strong>{{ listings.length }}+</strong>
+        <span>Produits chargés</span>
+      </div>
+      <div>
+        <strong>{{ categories.length }}</strong>
+        <span>Catégories</span>
+      </div>
+      <div>
+        <strong>100%</strong>
+        <span>Engagement durable</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="visual-orbit orbit-one"></div>
+    <div class="visual-orbit orbit-two"></div>
+    <div class="visual-circle">
+      <div class="visual-leaf">🌿</div>
+    </div>
+
+    <div class="floating-card card-one">
+      <span class="floating-icon">♻️</span>
+      <div>
+        <strong>Économie circulaire</strong>
+        <small>Donner plutôt que jeter</small>
+      </div>
+    </div>
+
+    <div class="floating-card card-two">
+      <span class="floating-icon">🌍</span>
+      <div>
+        <strong>Un impact positif</strong>
+        <small>Chaque geste compte</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<section class="search-section">
+  <div class="search-box">
+    <span class="search-icon">⌕</span>
+
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (keyup.enter)="searchProducts()"
+      placeholder="Rechercher un produit, une catégorie..."
+      aria-label="Rechercher un produit"
+    />
+
+    <button
+      type="button"
+      class="search-button"
+      (click)="searchProducts()">
+      Rechercher <span>→</span>
+    </button>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories-section" id="categories">
+  <div class="section-heading">
+    <div>
+      <span class="section-tag">TROUVEZ VOTRE BONHEUR</span>
+      <h2>Explorez nos catégories</h2>
+      <p>Tout ce dont vous avez besoin, au même endroit.</p>
+    </div>
+
+    <a routerLink="/listings" class="text-link">
+      Toutes les catégories <span>→</span>
+    </a>
+  </div>
+
+  <div class="categories-grid">
+    <ng-container *ngFor="let category of categories">
+      <a
+        *ngIf="category.name.trim().toLowerCase() !== 'electronics'"
+        [routerLink]="['/listings']"
+        [queryParams]="{ category: category.name }"
+        class="category-card"
+      >
+        <span class="category-icon">
+          {{ getCategoryIcon(category.name) }}
+        </span>
+
+        <strong>{{ category.name }}</strong>
+        <span class="category-arrow">↗</span>
+      </a>
+    </ng-container>
+  </div>
+</section>
+
+<!-- LATEST PRODUCTS -->
+<section class="products-section">
+  <div class="section-heading">
+    <div>
+      <span class="section-tag">LES BONNES TROUVAILLES</span>
+      <h2>Les derniers produits</h2>
+      <p>Découvrez les dernières annonces publiées sur ReLoop.</p>
+    </div>
+
+    <a routerLink="/listings" class="text-link">
+      Voir tout le catalogue <span>→</span>
+    </a>
+  </div>
+
+  <div *ngIf="loading" class="state-message">
+    <span class="loading-icon">♻</span>
+    <p>Chargement des produits...</p>
+  </div>
+
+  <div *ngIf="!loading && errorMessage" class="state-message error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div
+    *ngIf="!loading && !errorMessage && filteredListings.length === 0"
+    class="state-message"
+  >
+    <span class="empty-icon">🌱</span>
+    <h3>Aucun produit trouvé</h3>
+    <p>Essayez une autre recherche ou explorez notre catalogue.</p>
+    <a routerLink="/listings" class="text-link">Explorer les produits →</a>
+  </div>
+
+  <div
+    class="products-grid"
+    *ngIf="!loading && !errorMessage && filteredListings.length > 0"
+  >
+    <article class="product-card" *ngFor="let listing of filteredListings">
+
+      <a
+        [routerLink]="['/listing', listing.id]"
+        class="product-image"
+        [attr.aria-label]="'Voir ' + listing.title"
+      >
+        <img
+          *ngIf="listing.imageUrl; else noImage"
+          [src]="getImageUrl(listing.imageUrl)"
+          [alt]="listing.title"
+        />
+
+        <ng-template #noImage>
+          <div class="image-placeholder">
+            <span>🌿</span>
+            <small>Image non disponible</small>
+          </div>
+        </ng-template>
+
+        <span class="product-badge">
+          {{ getListingTypeLabel(listing.listingType) }}
+        </span>
+
+        <span class="product-view">Voir le produit ↗</span>
+      </a>
+
+      <div class="product-info">
+        <span class="product-category">
+          {{ listing.category?.name }}
+        </span>
+
+        <h3>{{ listing.title }}</h3>
+
+        <p class="product-description">
+          {{ listing.description }}
+        </p>
+
+        <div class="product-footer">
+          <span class="product-city">
+            <span>⌖</span> {{ listing.city }}
+          </span>
+
+          <strong>{{ listing.price }} DT</strong>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="products-action">
+    <a routerLink="/listings" class="outline-button">
+      Découvrir tous les produits <span>→</span>
+    </a>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how-it-works">
+  <div class="how-heading">
+    <span class="section-tag">TROIS ÉTAPES SIMPLES</span>
+    <h2>Donner une seconde vie n'a jamais été aussi simple.</h2>
+    <p>
+      Rejoignez une communauté qui transforme les habitudes de consommation.
+    </p>
+  </div>
+
+  <div class="steps-grid">
+    <article class="step-card">
+      <span class="step-number">01</span>
+      <div class="step-icon">🔎</div>
+      <span class="step-label">DÉCOUVRIR</span>
+      <h3>Explorez</h3>
+      <p>
+        Parcourez les annonces et trouvez des objets qui méritent une
+        nouvelle vie.
+      </p>
+    </article>
+
+    <article class="step-card">
+      <span class="step-number">02</span>
+      <div class="step-icon">🤝</div>
+      <span class="step-label">PARTICIPER</span>
+      <h3>Échangez</h3>
+      <p>
+        Achetez, vendez, donnez ou échangez facilement avec la communauté.
+      </p>
+    </article>
+
+    <article class="step-card">
+      <span class="step-number">03</span>
+      <div class="step-icon">🌱</div>
+      <span class="step-label">AGIR</span>
+      <h3>Faites la différence</h3>
+      <p>
+        Réduisez le gaspillage et participez à un avenir plus responsable.
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="final-cta">
+  <div>
+    <span>ENSEMBLE, CHANGEONS LES HABITUDES</span>
+    <h2>Et si votre prochain achat faisait du bien à la planète ?</h2>
+    <p>
+      Rejoignez ReLoop Tunisia et participez au mouvement de l'économie
+      circulaire.
+    </p>
+  </div>
+
+  <a routerLink="/listings" class="cta-button">
+    Rejoindre le mouvement <span>→</span>
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer class="home-footer" id="about">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">♻ ReLoop <strong>Tunisia</strong></div>
+      <p>
+        Une nouvelle vie pour vos objets, un avenir meilleur pour notre planète.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <strong>Découvrir</strong>
+      <a routerLink="/">Accueil</a>
+      <a routerLink="/listings">Explorer les produits</a>
+      <a href="#how-it-works">Comment ça marche</a>
+    </div>
+
+    <div class="footer-links">
+      <strong>Notre mission</strong>
+      <span>Réutiliser</span>
+      <span>Échanger</span>
+      <span>Réparer</span>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 ReLoop Tunisia. Tous droits réservés.</span>
+    <span>Fait avec ♡ pour une Tunisie plus durable.</span>
+  </div>
+</footer>

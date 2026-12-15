@@ -1,0 +1,118 @@
+<div class="details-page">
+
+  <div class="page-container">
+
+    <a href="/listings" class="back-link">
+      <span>←</span> Retour aux annonces
+    </a>
+
+    @if (loading) {
+    <div class="state-message">
+      <div class="loader"></div>
+      <p>Chargement du produit...</p>
+    </div>
+    }
+
+    @if (errorMessage) {
+    <div class="error-message">
+      <span>!</span>
+      <p>{{ errorMessage }}</p>
+      <a href="/listings">Retour aux annonces</a>
+    </div>
+    }
+
+    @if (listing; as product) {
+    <div class="product-layout">
+
+      <!-- Product image -->
+      <section class="image-section">
+        @if (product.imageUrl) {
+        <img
+          class="product-image"
+          [src]="getImageUrl(product.imageUrl)"
+          [alt]="product.title"
+        />
+        } @else {
+        <div class="image-placeholder">
+          <span>♻</span>
+          <p>Aucune image disponible</p>
+        </div>
+        }
+
+        <div class="image-caption">
+          <span>RELOOP TUNISIA</span>
+          <span>Donner une seconde vie aux objets</span>
+        </div>
+      </section>
+
+      <!-- Product information -->
+      <section class="product-info">
+
+        <div class="product-labels">
+          <span class="type-badge">{{ getTypeLabel(product.listingType) }}</span>
+          <span class="status-badge">{{ product.status || 'Disponible' }}</span>
+        </div>
+
+        <p class="category-name">
+          {{ product.category?.name || 'Catégorie' }}
+        </p>
+
+        <h1>{{ product.title }}</h1>
+
+        <div class="product-price">
+          {{ product.price }} <span>DT</span>
+        </div>
+
+        <div class="quick-info">
+          <div class="info-item">
+            <span class="info-icon">⌖</span>
+            <div>
+              <small>Localisation</small>
+              <strong>{{ product.city }}</strong>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <span class="info-icon">♻</span>
+            <div>
+              <small>Catégorie</small>
+              <strong>{{ product.category?.name || 'Non précisée' }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="description-section">
+          <h2>Description du produit</h2>
+          <p>{{ product.description || 'Aucune description disponible.' }}</p>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Seller card -->
+        <div class="seller-card">
+          <div class="seller-avatar">
+            {{ product.user?.name?.charAt(0) || 'U' }}
+          </div>
+
+          <div class="seller-information">
+            <small>Publié par</small>
+            <h3>{{ product.user?.name || 'Utilisateur ReLoop' }}</h3>
+            <p>{{ product.user?.city || product.city }}</p>
+          </div>
+
+          <span class="seller-mark">✓ Membre</span>
+        </div>
+
+        <div class="bottom-note">
+          <span>🌱</span>
+          <p>En choisissant ce produit, vous contribuez à une consommation plus responsable.</p>
+        </div>
+
+      </section>
+    </div>
+    }
+
+  </div>
+</div>

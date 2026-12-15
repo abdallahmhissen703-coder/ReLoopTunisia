@@ -1,0 +1,131 @@
+
+.navbar {
+  width: 100%;
+  min-height: 82px;
+  padding: 14px 6%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8eee9;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 3px 18px rgba(20, 60, 40, 0.05);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #174b32;
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: -0.7px;
+}
+
+.logo strong {
+  color: #2ca66b;
+}
+
+.logo-icon {
+  font-size: 31px;
+  color: #2ca66b;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: #52645a;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #24965c;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+}
+
+.add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 19px;
+  border-radius: 9px;
+  background: #24965c;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(36, 150, 92, 0.18);
+  transition: all 0.2s ease;
+}
+
+.add-btn:hover {
+  background: #187747;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(36, 150, 92, 0.23);
+}
+
+.plus {
+  font-size: 20px;
+  line-height: 14px;
+}
+
+@media (max-width: 950px) {
+  .navbar {
+    padding: 15px 4%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 17px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 18px 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    gap: 14px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .nav-links {
+    gap: 14px 20px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .add-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+}

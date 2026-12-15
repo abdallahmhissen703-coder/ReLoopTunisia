@@ -1,0 +1,129 @@
+
+<section class="listings-section" id="listings">
+
+  <div class="listings-header">
+    <span class="section-tag">RELOOP TUNISIA</span>
+    <h1>Explorer les produits</h1>
+    <p>Découvrez des produits de seconde main et donnez-leur une nouvelle vie.</p>
+  </div>
+
+  <div class="listings-container">
+
+    <div *ngIf="loading" class="message">
+      Chargement des produits...
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="deleteErrorMessage" class="error-message">
+      {{ deleteErrorMessage }}
+    </div>
+
+    <div
+      *ngIf="!loading && !errorMessage && listings.length === 0"
+      class="message">
+      Aucun produit disponible pour le moment.
+    </div>
+
+    <div
+      class="products-grid"
+      *ngIf="!loading && !errorMessage && listings.length > 0">
+
+      <article class="product-card" *ngFor="let listing of listings">
+
+        <div class="product-image-container">
+
+          <img
+            *ngIf="listing.imageUrl; else noImage"
+            [src]="getImageUrl(listing.imageUrl)"
+            [alt]="listing.title"
+            class="product-image"
+          />
+
+          <ng-template #noImage>
+            <div class="no-image">
+              <span>♻</span>
+              <p>Image non disponible</p>
+            </div>
+          </ng-template>
+
+          <span class="product-type">
+            {{ listing.listingType | listingType }}
+          </span>
+
+        </div>
+
+        <div class="product-content">
+
+          <p class="product-category" *ngIf="listing.category">
+            {{ listing.category.name }}
+          </p>
+
+          <h3>{{ listing.title }}</h3>
+
+          <p class="product-description">
+            {{ listing.description }}
+          </p>
+
+          <div class="product-details">
+            <span class="product-city">⌖ {{ listing.city }}</span>
+            <strong class="product-price">{{ listing.price }} DT</strong>
+          </div>
+
+          <small *ngIf="listing.createdAt">
+            Publié le {{ listing.createdAt | date:'dd/MM/yyyy' }}
+          </small>
+
+          <app-listing-details-button
+            [listingId]="listing.id"
+            (openDetails)="openListingDetails($event)">
+          </app-listing-details-button>
+
+          <button
+            type="button"
+            class="delete-button"
+            [disabled]="deletingListingId !== null"
+            (click)="deleteListing(listing)">
+            {{ deletingListingId === listing.id
+            ? 'Suppression en cours...'
+            : '🗑 Supprimer ce produit' }}
+          </button>
+
+          <div class="image-upload">
+
+            <label
+              [for]="'image-' + listing.id"
+              class="upload-button"
+              [ngClass]="{
+                'is-uploading': uploadingListingId === listing.id
+              }">
+              {{ uploadingListingId === listing.id
+              ? 'Envoi en cours...'
+              : '📷 Ajouter une image' }}
+            </label>
+
+            <input
+              [id]="'image-' + listing.id"
+              type="file"
+              accept="image/*"
+              [disabled]="uploadingListingId !== null"
+              (change)="onImageSelected($event, listing)"
+              hidden
+            />
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <p *ngIf="uploadMessage" class="message">
+      {{ uploadMessage }}
+    </p>
+
+  </div>
+</section>

@@ -1,0 +1,161 @@
+
+<section class="form-section">
+  <div class="form-container">
+
+    <h2>{{ isEditMode ? 'Modifier un produit' : 'Ajouter un produit' }}</h2>
+
+    <p class="form-intro">
+      {{ isEditMode
+      ? 'Modifiez les informations de votre produit.'
+      : 'Partagez un produit et donnez-lui une seconde vie.' }}
+    </p>
+
+    <form [formGroup]="listingForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label for="title">Nom du produit</label>
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          placeholder="Ex : Samsung Galaxy"
+          maxlength="100"
+        />
+
+        <small *ngIf="listingForm.get('title')?.touched && listingForm.get('title')?.hasError('required')">
+          Le nom du produit est obligatoire.
+        </small>
+        <small *ngIf="listingForm.get('title')?.touched && listingForm.get('title')?.hasError('minlength')">
+          Le nom doit contenir au moins 5 caractères.
+        </small>
+        <small *ngIf="listingForm.get('title')?.touched && listingForm.get('title')?.hasError('maxlength')">
+          Le nom ne doit pas dépasser 100 caractères.
+        </small>
+        <small *ngIf="listingForm.get('title')?.touched && listingForm.get('title')?.hasError('pattern')">
+          Le nom ne peut pas contenir uniquement des espaces.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          rows="4"
+          placeholder="Décrivez votre produit..."
+          maxlength="1000"
+        ></textarea>
+
+        <small *ngIf="listingForm.get('description')?.touched && listingForm.get('description')?.hasError('required')">
+          La description est obligatoire.
+        </small>
+        <small *ngIf="listingForm.get('description')?.touched && listingForm.get('description')?.hasError('minlength')">
+          La description doit contenir au moins 10 caractères.
+        </small>
+        <small *ngIf="listingForm.get('description')?.touched && listingForm.get('description')?.hasError('maxlength')">
+          La description ne doit pas dépasser 1 000 caractères.
+        </small>
+        <small *ngIf="listingForm.get('description')?.touched && listingForm.get('description')?.hasError('pattern')">
+          La description ne peut pas contenir uniquement des espaces.
+        </small>
+      </div>
+
+      <div class="form-row">
+
+        <div class="form-group">
+          <label for="price">Prix (TND)</label>
+          <input
+            id="price"
+            type="number"
+            formControlName="price"
+            min="0"
+          />
+
+          <small *ngIf="listingForm.get('price')?.touched && listingForm.get('price')?.hasError('required')">
+            Le prix est obligatoire.
+          </small>
+          <small *ngIf="listingForm.get('price')?.touched && listingForm.get('price')?.hasError('min')">
+            Le prix doit être positif ou égal à zéro.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="city">Ville</label>
+          <input
+            id="city"
+            type="text"
+            formControlName="city"
+            placeholder="Ex : Tunis"
+            maxlength="60"
+          />
+
+          <small *ngIf="listingForm.get('city')?.touched && listingForm.get('city')?.hasError('required')">
+            La ville est obligatoire.
+          </small>
+          <small *ngIf="listingForm.get('city')?.touched && listingForm.get('city')?.hasError('minlength')">
+            La ville doit contenir au moins 2 caractères.
+          </small>
+          <small *ngIf="listingForm.get('city')?.touched && listingForm.get('city')?.hasError('maxlength')">
+            La ville ne doit pas dépasser 60 caractères.
+          </small>
+          <small *ngIf="listingForm.get('city')?.touched && listingForm.get('city')?.hasError('pattern')">
+            Veuillez saisir une ville valide.
+          </small>
+        </div>
+
+      </div>
+
+      <div class="form-group">
+        <label for="listingType">Type d'annonce</label>
+        <select id="listingType" formControlName="listingType">
+          <option value="SALE">À vendre</option>
+          <option value="DONATION">Don</option>
+          <option value="EXCHANGE">Échange</option>
+        </select>
+
+        <small *ngIf="listingForm.get('listingType')?.touched && listingForm.get('listingType')?.invalid">
+          Veuillez choisir un type d'annonce.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="categoryId">Catégorie</label>
+        <select id="categoryId" formControlName="categoryId">
+          <option value="">Choisir une catégorie</option>
+          <option *ngFor="let category of categories" [value]="category.id">
+            {{ category.name }}
+          </option>
+        </select>
+
+        <small *ngIf="listingForm.get('categoryId')?.touched && listingForm.get('categoryId')?.invalid">
+          Veuillez sélectionner une catégorie.
+        </small>
+      </div>
+
+      <p *ngIf="errorMessage" class="error">
+        {{ errorMessage }}
+      </p>
+
+      <div class="form-buttons">
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="cancel()"
+        >
+          Annuler
+        </button>
+
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="loading"
+        >
+          {{ loading
+          ? 'Enregistrement...'
+          : (isEditMode ? 'Modifier' : 'Ajouter le produit') }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</section>

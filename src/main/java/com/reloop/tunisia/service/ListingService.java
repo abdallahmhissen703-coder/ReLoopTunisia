@@ -1,3 +1,4 @@
+
 package com.reloop.tunisia.service;
 
 import com.reloop.tunisia.model.Listing;
@@ -36,6 +37,7 @@ public class ListingService {
             listing.setCity(updatedListing.getCity());
             listing.setListingType(updatedListing.getListingType());
             listing.setStatus(updatedListing.getStatus());
+            listing.setImageUrl(updatedListing.getImageUrl());
             listing.setUser(updatedListing.getUser());
             listing.setCategory(updatedListing.getCategory());
 
